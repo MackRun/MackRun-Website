@@ -1,29 +1,32 @@
-MACKRUN WEBSITE PACKAGE — CLINICS + PATIENTS & ATHLETES
+MACKRUN WEBSITE PACKAGE — CLINICS + PATIENTS & ATHLETES (UPDATED)
 
-This package contains both audience pages and the actual pod render.
+CONTENTS
+- index.html                 Clinic-focused homepage
+- athletes.html              Individual patients & athletes page
+- images/ankle-pod.png       Original supplied transparent pod render
 
-FILES
-- index.html                 Existing MackRun clinic-focused homepage
-- athletes.html              New individual patients & athletes page
-- images/ankle-pod.png       Supplied transparent MackRun pod render
+POD IMAGE DISPLAY
+- The clinic homepage loads the pod render from /images/ankle-pod.png.
+- The patients & athletes page now has the actual pod render embedded directly
+  in the HTML in both its hero and its "Meet the pod" section. This means the
+  athlete page will still display the pod even if the image folder is omitted
+  in a partial upload.
+- Keep images/ankle-pod.png in the upload because the clinic homepage uses it.
 
-HOW THE NAVIGATION WORKS
-The header shows two side-by-side audience links on both pages:
-- For clinics → / (index.html)
+NAVIGATION
+Both pages include two audience links:
+- For clinics → /
 - For patients & athletes → /athletes.html
-The currently open audience is highlighted.
-
-IMPORTANT: DEPLOY THE IMAGE ASSET TOO
-Do not upload just the two HTML files. Upload the complete `images` folder so this file exists on the live site at:
-https://mackrun.tech/images/ankle-pod.png
-Both pages reference that exact path in their product image elements.
 
 DEPLOY
-Upload/replace index.html and athletes.html in the website document root, and upload images/ankle-pod.png into the existing images folder. Preserve the folder name and path exactly.
-The athlete/patient page will be at https://mackrun.tech/athletes.html
+Upload/replace index.html and athletes.html in your website document root.
+Upload the images folder as well, preserving its name and path.
+The athlete page URL will be https://mackrun.tech/athletes.html
 
-CONTACT FORM
-The existing homepage source still contains a Formspree placeholder (`YOUR_FORM_ID`). Replace it with the real Formspree form ID before relying on the website contact form. The athlete page also offers a direct email link to hello@mackrun.tech.
+IMPORTANT
+The existing clinic homepage contact form still needs its real Formspree ID
+in place of the YOUR_FORM_ID placeholder before relying on form submissions.
 
 PRODUCT LANGUAGE
-Movement Profile, Movement Consistency and Movement Drift are presented as concepts in development, not validated clinical or performance outputs.
+Movement Profile, Movement Consistency and Movement Drift are presented as
+concepts under development, not validated clinical or performance outputs.
