@@ -210,8 +210,7 @@ button { font: inherit; color: inherit; }
    product lands in the first screen */
 .stage__product { position: relative; max-width: 1240px; margin: -150px auto 0; }
 /* For renders that fill the whole frame (no empty spotlight at the top) */
-.stage__product--fill { margin-top: 56px; }
-.stage__product--fill .stage__caption { margin-top: 8px; }
+.stage__product--fill { margin-top: 56px; padding-bottom: 72px; }
 /* Feather all four edges (two linear masks intersected) so the render's
    uneven backdrop dissolves into the stage with no visible seam. */
 .stage__product img {
@@ -349,7 +348,7 @@ button { font: inherit; color: inherit; }
   body { font-size: 16px; }
   .stage { padding-top: 48px; }
   .stage__product { margin: -36px 0 0; }
-  .stage__product--fill { margin-top: 32px; }
+  .stage__product--fill { margin-top: 32px; padding-bottom: 44px; }
   .stage__caption { margin-top: -12px; padding-bottom: 44px; font-size: 13px; }
   .section-head .lede { margin-top: 14px; }
 
