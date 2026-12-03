@@ -1,9 +1,5 @@
 /* Home (Figma "Home · Desktop" 122:2, "Home · Mobile" 127:2) */
 
-.home-hero { padding-top: 88px; text-align: center; }
-.home-hero__title { max-width: 980px; margin: 22px auto 0; }
-.home-hero__lede { max-width: 720px; margin: 24px auto 0; }
-.home-hero__figure { margin-top: 64px; }
 
 .home-paths {
   margin-top: 56px;
@@ -18,10 +14,6 @@
 .home-next__lede { margin-top: 18px; }
 
 @media (max-width: 900px) {
-  .home-hero { padding-top: 40px; }
-  .home-hero__lede { margin-top: 18px; }
-  .home-hero .btn-row { margin-top: 26px; }
-  .home-hero__figure { margin-top: 40px; }
 
   .home-paths { margin-top: 28px; grid-template-columns: 1fr; gap: 14px; }
 

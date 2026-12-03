@@ -1,10 +1,5 @@
 /* The pod (Figma "The pod · Desktop" 125:2; mobile follows Home mobile patterns) */
 
-/* Hero */
-.pod-hero { padding-top: 88px; text-align: center; }
-.pod-hero__title { max-width: 900px; margin: 18px auto 0; font-size: 72px; }
-.pod-hero__lede { max-width: 680px; margin: 22px auto 0; }
-.pod-hero__media { margin-top: 56px; }
 
 /* Design gallery */
 .pod-gallery {
@@ -65,15 +60,10 @@
 .pod-flow__note img { flex: none; width: 28px; height: 28px; }
 
 @media (max-width: 1100px) {
-  .pod-hero__title { font-size: 64px; }
   .pod-spec__value { font-size: 28px; }
 }
 
 @media (max-width: 900px) {
-  .pod-hero { padding-top: 40px; }
-  .pod-hero__title { font-size: 42px; }
-  .pod-hero__lede { margin-top: 18px; }
-  .pod-hero__media { margin-top: 40px; }
 
   .pod-gallery { margin-top: 28px; grid-template-columns: 1fr; gap: 24px; }
   .pod-gallery__caption { margin-top: 12px; line-height: 1.5; }

@@ -33,6 +33,9 @@
 
   /* Image frame fill behind renders */
   --render-bg: #8E6A68;
+  /* Product stage: sampled from the renders' darkest edges, so the feathered
+     render dissolves into the section instead of sitting in a box */
+  --stage: #2B2325;
 
   --container: 1200px;
   --gutter: 20px;
@@ -50,8 +53,8 @@ body {
   background: var(--page);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -78,22 +81,24 @@ button { font: inherit; color: inherit; }
 /* ---------------------------------------------------------------- Type */
 .eyebrow {
   color: var(--oxblood);
-  font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  line-height: normal;
+  font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 .h1 {
   color: var(--ink);
-  font-size: 76px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 700;
+  font-size: 64px; line-height: 1.03; letter-spacing: -0.04em; font-weight: 700;
 }
+/* Display size, used only on the product stages (Home, The pod) */
+.h1--display { font-size: 80px; line-height: 1.02; letter-spacing: -0.045em; }
 .h2 {
   color: var(--ink);
   font-size: 48px; line-height: 1.08; letter-spacing: -0.035em; font-weight: 700;
 }
 .h3 {
   color: var(--ink);
-  font-size: 36px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;
+  font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;
 }
-.lede { font-size: 19px; line-height: 1.6; color: var(--text); }
+.lede { font-size: 20px; line-height: 1.5; color: var(--text); max-width: 68ch; }
 .body-lg { font-size: 16px; line-height: 1.6; }
 .caption { font-size: 13px; color: var(--text-dim); line-height: normal; }
 
@@ -122,6 +127,8 @@ button { font: inherit; color: inherit; }
 .btn--oxblood { background: var(--oxblood); color: #fff; }
 .btn--oxblood:hover { background: #692523; }
 .btn--sm { height: 42px; font-size: 14px; }
+.btn--outline-dark { border-color: var(--line-dark); color: var(--text-on-dark); background: rgba(43, 35, 37, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.btn--outline-dark:hover { border-color: var(--text-on-dark-2); }
 
 .text-link {
   display: inline-block; color: var(--oxblood); font-size: 15px; font-weight: 600;
@@ -131,7 +138,9 @@ button { font: inherit; color: inherit; }
 /* ----------------------------------------------------------- Header/nav */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: var(--page);
+  background: rgba(251, 248, 247, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--line);
 }
 .site-header__bar {
@@ -185,6 +194,54 @@ button { font: inherit; color: inherit; }
 .media img { width: 100%; height: auto; }
 .media-caption { margin-top: 12px; text-align: center; }
 
+/* ------------------------------------------------------ Product stage */
+/* Apple-style product hero: centred headline, then the render large,
+   its edges feathered into the stage colour. */
+.stage {
+  background: var(--stage); color: var(--text-on-dark-2);
+  padding-top: 88px; text-align: center; overflow: hidden;
+}
+.stage .eyebrow { color: var(--rose); }
+.stage .h1 { color: var(--text-on-dark); margin: 14px auto 0; max-width: 980px; }
+.stage .lede { color: var(--text-on-dark-2); margin: 22px auto 0; max-width: 700px; }
+.stage .btn-row { justify-content: center; }
+.stage__intro { position: relative; z-index: 1; }
+/* The render's top third is empty spotlight: tuck it under the copy so the
+   product lands in the first screen */
+.stage__product { position: relative; max-width: 1240px; margin: -150px auto 0; }
+/* For renders that fill the whole frame (no empty spotlight at the top) */
+.stage__product--fill { margin-top: 56px; }
+.stage__product--fill .stage__caption { margin-top: 8px; }
+/* Feather all four edges (two linear masks intersected) so the render's
+   uneven backdrop dissolves into the stage with no visible seam. */
+.stage__product img {
+  width: 100%; height: auto;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 74%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 74%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+          mask-composite: intersect;
+}
+.stage__caption { padding: 0 var(--gutter) 72px; margin-top: -40px; font-size: 14px; color: var(--text-on-dark-2); position: relative; }
+
+/* The one load moment: copy settles in, then the product rises out of the dark */
+@media (prefers-reduced-motion: no-preference) {
+  .stage__intro > * { animation: stage-copy .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .stage__intro > :nth-child(2) { animation-delay: .06s; }
+  .stage__intro > :nth-child(3) { animation-delay: .12s; }
+  .stage__intro > :nth-child(4) { animation-delay: .18s; }
+  .stage__product img { animation: stage-product 1.4s cubic-bezier(.16, .8, .24, 1) .25s both; }
+}
+@keyframes stage-copy { from { opacity: 0; transform: translateY(12px); } }
+@keyframes stage-product { from { opacity: 0; transform: translateY(40px) scale(1.04); } }
+
+/* Focus rings stay visible on dark surfaces */
+.stage :focus-visible, .section--plum :focus-visible, .card--dark :focus-visible,
+.site-footer :focus-visible, .cta-band :focus-visible { outline-color: var(--rose); }
+
 /* ----------------------------------------------------------- Sections */
 .section { padding-block: var(--section-y); }
 .section--blush { background: var(--blush); }
@@ -207,9 +264,9 @@ button { font: inherit; color: inherit; }
 
 /* Small pill label */
 .chip {
-  display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px;
   background: var(--blush-chip); color: var(--oxblood);
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
+  font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1;
 }
 .chip--dark { background: var(--plum-2); color: var(--chip-on-dark); }
 
@@ -262,7 +319,8 @@ button { font: inherit; color: inherit; }
    =================================================================== */
 @media (max-width: 1100px) {
   .nav { gap: 22px; }
-  .h1 { font-size: 64px; }
+  .h1 { font-size: 56px; }
+  .h1--display { font-size: 64px; }
   .split { gap: 48px; }
   .site-footer__cols { gap: 40px; }
 }
@@ -284,10 +342,15 @@ button { font: inherit; color: inherit; }
   .menu-open .site-header { position: fixed; inset: 0; overflow-y: auto; border-bottom: 0; }
   .menu-open .site-header__bar { border-bottom: 1px solid var(--line); width: 100%; padding-inline: var(--gutter); }
 
-  .h1 { font-size: 42px; line-height: 1.02; letter-spacing: -0.045em; }
+  .h1, .h1--display { font-size: 42px; line-height: 1.04; letter-spacing: -0.04em; }
   .h2 { font-size: 32px; line-height: 1.08; letter-spacing: -0.035em; }
   .h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.03em; }
-  .lede { font-size: 17px; }
+  .lede { font-size: 18px; }
+  body { font-size: 16px; }
+  .stage { padding-top: 48px; }
+  .stage__product { margin: -36px 0 0; }
+  .stage__product--fill { margin-top: 32px; }
+  .stage__caption { margin-top: -12px; padding-bottom: 44px; font-size: 13px; }
   .section-head .lede { margin-top: 14px; }
 
   .btn-row { flex-direction: column; gap: 10px; }

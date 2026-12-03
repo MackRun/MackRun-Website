@@ -49,16 +49,18 @@
 
 <main id="main">
 
-  <!-- Hero -->
-  <section class="pod-hero" aria-labelledby="pod-hero-title">
-    <div class="container">
+  <!-- Hero: product stage -->
+  <section class="stage" aria-labelledby="pod-hero-title">
+    <div class="container stage__intro">
       <p class="eyebrow">The pod</p>
-      <h1 class="h1 pod-hero__title" id="pod-hero-title">Small enough to forget.<br class="d-only"> Built for every day.</h1>
-      <p class="lede pod-hero__lede">A small pod worn on the lower shin, just above the ankle. It sits on a soft strap, under a sock if you like, and uses inertial sensing to capture movement.</p>
-      <div class="media pod-hero__media">
-        <img src="../assets/img/pods-front.jpg" alt="Three MackRun pods standing upright on a studio surface, seen from the front" width="1920" height="1080">
-      </div>
+      <h1 class="h1 h1--display" id="pod-hero-title">Small enough to forget.<br class="d-only"> Built for every day.</h1>
+      <p class="lede">A small pod worn on the lower shin, just above the ankle. It sits on a soft strap, under a sock if you like, and uses inertial sensing to capture movement.</p>
     </div>
+    <figure class="stage__product stage__product--fill">
+      <!-- Trial: PodBackground render. To revert, swap back to pods-front.jpg and drop stage__product--fill -->
+      <img src="../assets/img/pod-background.jpg" alt="Rows of MackRun pods in several colours arranged across a studio surface" width="1920" height="1080" fetchpriority="high">
+      <figcaption class="stage__caption">Worn on the lower shin, just above the ankle.</figcaption>
+    </figure>
   </section>
 
   <!-- Design gallery -->
@@ -169,7 +171,7 @@
           <h2 class="cta-band__title">See it in your clinic.</h2>
           <p class="cta-band__body">Pods for your patients, a charging dock and a tablet for your clinic, onboarding with our team, and regular check-ins.</p>
         </div>
-        <a class="btn btn--light" href="../contact/?role=clinic">Request a clinic pilot →</a>
+        <a class="btn btn--light" href="../contact/?role=clinic">Request a clinic pilot</a>
       </div>
     </div>
   </section>

@@ -8,7 +8,7 @@
 .clinics-hero__grid {
   display: grid; grid-template-columns: 540fr 596fr; gap: 64px; align-items: center;
 }
-.clinics-hero__title { margin-top: 18px; font-size: 64px; line-height: 1.03; letter-spacing: -0.04em; }
+.clinics-hero__title { margin-top: 18px; }
 .clinics-hero__lede { margin-top: 22px; }
 .clinics-hero__caption { margin-top: 12px; }
 
@@ -76,7 +76,7 @@
 /* ------------------------------------------------------------ Dashboard */
 .dash { display: grid; grid-template-columns: 716fr 420fr; gap: 64px; align-items: center; }
 .dash > * { min-width: 0; }
-.dash__title { margin-top: 14px; font-size: 42px; line-height: 1.08; letter-spacing: -0.035em; }
+.dash__title { margin-top: 14px; }
 .dash__checks { margin-top: 28px; }
 .dash__note { margin-top: 20px; line-height: 1.6; }
 
@@ -143,9 +143,13 @@
 .pilot__list { margin-top: 32px; display: grid; gap: 14px; max-width: 472px; }
 .pilot__list li { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: normal; color: var(--text-on-dark); }
 .pilot__num {
-  flex: none; display: flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border-radius: 10px; background: var(--plum-2);
-  color: var(--rose); font-size: 13px; font-weight: 700;
+  flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--plum-2);
+  display: flex; align-items: center; justify-content: center;
+}
+/* Check mark: the list is what a pilot includes, not a sequence */
+.pilot__num::before {
+  content: ""; width: 10px; height: 6px; margin-top: -2px;
+  border-left: 2px solid var(--rose); border-bottom: 2px solid var(--rose); transform: rotate(-45deg);
 }
 .pilot__actions { margin-top: 40px; }
 .pilot__media { margin: 32px 32px 32px 0; border-radius: 20px; }
@@ -204,7 +208,6 @@
    Tablet
    =================================================================== */
 @media (max-width: 1100px) {
-  .clinics-hero__title { font-size: 56px; }
   .dash { grid-template-columns: 1fr; gap: 48px; }
 }
 
@@ -215,7 +218,7 @@
   .clinics-hero { padding: 40px 0 64px; }
   .clinics-hero__grid { grid-template-columns: 1fr; gap: 28px; }
   .clinics-hero__figure { order: -1; }
-  .clinics-hero__title { margin-top: 14px; font-size: 42px; line-height: 1.02; letter-spacing: -0.045em; }
+  .clinics-hero__title { margin-top: 14px; }
   .clinics-hero__lede { margin-top: 18px; }
   .clinics-hero .btn-row { margin-top: 26px; }
 
@@ -235,7 +238,6 @@
   .info-card__title { font-size: 20px; margin-top: 16px; }
 
   .dash { gap: 28px; }
-  .dash__title { font-size: 32px; }
   .dash__checks { margin-top: 22px; }
   .checks li { font-size: 15px; }
   .dash-mock { border-radius: 14px; }
@@ -261,7 +263,8 @@
   .privacy-grid li { padding: 16px; display: flex; align-items: flex-start; gap: 12px; }
   .privacy-grid img { margin: 0; flex: none; }
 
-  .faq { grid-template-columns: 1fr; gap: 28px; }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .faq__item summary { width: auto; }
   .faq__item { padding: 20px 0; }
   .faq__item summary { font-size: 17px; }
   .faq__a { font-size: 15px; }
