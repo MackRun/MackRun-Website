@@ -25,7 +25,6 @@
 .ath-hero__status::before {
   content: ""; flex: none; width: 8px; height: 8px; margin-top: 4.5px; border-radius: 4px; background: var(--rose);
 }
-.ath-hero__media { height: 540px; }
 .ath-hero__caption { margin-top: 12px; font-size: 13px; line-height: normal; color: var(--text-on-dark-2); }
 
 /* ------------------------------------------------ Workout vs movement */
@@ -102,7 +101,6 @@
 .ath-scale__body { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--text); }
 
 /* -------------------------------------------------------- Meet the pod */
-.ath-pod__media { height: 480px; }
 .ath-pod__title { margin-top: 14px; font-size: 42px; line-height: 1.08; letter-spacing: -0.035em; }
 .ath-pod__lede { margin-top: 16px; }
 .ath-checks { margin-top: 28px; display: grid; gap: 14px; }
@@ -170,7 +168,6 @@
   .ath-hero__lede { margin-top: 18px; }
   .ath-hero .btn-row { margin-top: 26px; }
   .ath-hero__status { margin-top: 20px; }
-  .ath-hero__media { height: 300px; }
 
   .ath-compare { margin-top: 28px; grid-template-columns: 1fr; gap: 14px; }
   .ath-compare__card { padding: 28px; }
@@ -192,7 +189,6 @@
   .ath-scale__item:last-child { padding-bottom: 0; }
   .ath-scale__title { font-size: 20px; }
 
-  .ath-pod__media { height: 260px; }
   .ath-pod__title { font-size: 32px; }
   .ath-pod__lede { margin-top: 14px; }
   .ath-checks { margin-top: 22px; }

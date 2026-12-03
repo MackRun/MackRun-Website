@@ -10,8 +10,6 @@
 }
 .clinics-hero__title { margin-top: 18px; font-size: 64px; line-height: 1.03; letter-spacing: -0.04em; }
 .clinics-hero__lede { margin-top: 22px; }
-.clinics-hero__media { height: 520px; }
-.clinics-hero__media img { object-position: 42% 50%; }
 .clinics-hero__caption { margin-top: 12px; }
 
 /* ------------------------------------------------------- The gap chart */
@@ -150,13 +148,12 @@
   color: var(--rose); font-size: 13px; font-weight: 700;
 }
 .pilot__actions { margin-top: 40px; }
-.pilot__media { border-radius: 0; height: 100%; }
+.pilot__media { margin: 32px 32px 32px 0; border-radius: 20px; }
 
 /* ----------------------------------------------- For patients / Privacy */
 .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
-.panel__media { height: 300px; border-radius: 0; }
-.panel__media img { object-position: 50% 42%; }
+.panel__media { border-radius: 0; }
 .panel__body { padding: 44px; }
 .panel__title { margin-top: 12px; color: var(--ink); font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
 .panel__text { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--text); }
@@ -221,7 +218,6 @@
   .clinics-hero__title { margin-top: 14px; font-size: 42px; line-height: 1.02; letter-spacing: -0.045em; }
   .clinics-hero__lede { margin-top: 18px; }
   .clinics-hero .btn-row { margin-top: 26px; }
-  .clinics-hero__media { height: 260px; }
 
   .gap-chart { margin-top: 32px; padding: 24px 20px; border-radius: 20px; }
   .gap-chart__title { font-size: 20px; }
@@ -250,7 +246,7 @@
   .dash-table { min-width: 620px; }
 
   .pilot { grid-template-columns: 1fr; min-height: 0; border-radius: var(--radius-card); }
-  .pilot__media { order: -1; height: 240px; }
+  .pilot__media { order: -1; margin: 20px 20px 0; border-radius: 16px; }
   .pilot__copy { padding: 32px 24px; }
   .pilot__title { font-size: 32px; }
   .pilot__list { margin-top: 24px; }
@@ -259,7 +255,6 @@
 
   .panels { grid-template-columns: 1fr; gap: 14px; }
   .panel { border-radius: var(--radius-card); }
-  .panel__media { height: 240px; }
   .panel__body { padding: 28px 24px; }
   .panel__title { font-size: 26px; }
   .privacy-grid { grid-template-columns: 1fr; gap: 10px; }

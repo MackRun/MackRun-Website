@@ -49,9 +49,9 @@ assets/
 ## Before going live
 
 - **Contact form:** replace `YOUR_FORM_ID` in `contact/index.html` with the real Formspree form ID.
-- **Renders:** the images embedded in the Figma file are 512×288, so they look soft on large/retina
-  screens. Drop higher-resolution versions into `assets/img/` with the same file names.
-- **On-body photo:** `assets/img/pod-ankle.png` is a placeholder render until a real photo exists.
+- **Renders:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82). To replace one, keep the
+  same file name; images are shown uncropped at their own aspect ratio.
+- **On-body photo:** `assets/img/pod-ankle.jpg` is a placeholder render until a real photo exists.
 - **Spec wording** on `/pod/` (~56 h battery, sync, wear detection) still needs a team check (per Figma notes).
 - Product features and movement metrics are described as concepts under development, not validated
   clinical or performance outputs.

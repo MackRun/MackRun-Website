@@ -4,16 +4,13 @@
 .pod-hero { padding-top: 88px; text-align: center; }
 .pod-hero__title { max-width: 900px; margin: 18px auto 0; font-size: 72px; }
 .pod-hero__lede { max-width: 680px; margin: 22px auto 0; }
-.pod-hero__media { margin-top: 56px; height: 620px; }
-.pod-hero__media img { object-position: 50% 60%; }
+.pod-hero__media { margin-top: 56px; }
 
 /* Design gallery */
 .pod-gallery {
   margin-top: 56px;
-  display: grid; grid-template-columns: 675.56fr 500.44fr; gap: 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
 }
-.pod-gallery__media { height: 460px; }
-.pod-gallery__media--quarter img { object-position: 40% 50%; }
 .pod-gallery__caption {
   margin-top: 14px; font-size: 14px; line-height: normal; color: var(--text-dim);
 }
@@ -76,10 +73,9 @@
   .pod-hero { padding-top: 40px; }
   .pod-hero__title { font-size: 42px; }
   .pod-hero__lede { margin-top: 18px; }
-  .pod-hero__media { margin-top: 40px; height: 300px; }
+  .pod-hero__media { margin-top: 40px; }
 
   .pod-gallery { margin-top: 28px; grid-template-columns: 1fr; gap: 24px; }
-  .pod-gallery__media { height: 260px; }
   .pod-gallery__caption { margin-top: 12px; line-height: 1.5; }
 
   .pod-specs { margin-top: 28px; grid-template-columns: 1fr; }
