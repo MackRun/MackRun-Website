@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pod | MackRun</title>
+<meta name="description" content="A small pod worn on the lower shin, just above the ankle. Battery, charging, wear detection, syncing, and how patient data stays private at every step.">
+<meta name="theme-color" content="#FBF8F7">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/pod.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="brand" href="../" aria-label="MackRun home">
+      <img src="../assets/img/logo.svg" alt="" width="30" height="30">
+      <span>MackRun</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../clinics/">For clinics</a>
+      <a href="../athletes/">For patients &amp; athletes</a>
+      <a href="../pod/" aria-current="page">The pod</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <a class="btn btn--dark btn--sm" href="../contact/?role=clinic">Request a pilot</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
+    </button>
+  </div>
+  <div class="mobile-menu container" id="mobile-menu">
+    <nav class="mobile-menu__list" aria-label="Main">
+      <a href="../clinics/">For clinics <span aria-hidden="true">→</span></a>
+      <a href="../athletes/">For patients &amp; athletes <span aria-hidden="true">→</span></a>
+      <a href="../pod/" aria-current="page">The pod <span aria-hidden="true">→</span></a>
+      <a href="../contact/">Contact <span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--oxblood" href="../contact/?role=clinic">Request a clinic pilot</a>
+      <a class="btn btn--outline" href="../contact/?role=athlete">Get involved as an athlete</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="pod-hero" aria-labelledby="pod-hero-title">
+    <div class="container">
+      <p class="eyebrow">The pod</p>
+      <h1 class="h1 pod-hero__title" id="pod-hero-title">Small enough to forget.<br class="d-only"> Built for every day.</h1>
+      <p class="lede pod-hero__lede">A small pod worn on the lower shin, just above the ankle. It sits on a soft strap, under a sock if you like, and uses inertial sensing to capture movement.</p>
+      <div class="media pod-hero__media">
+        <img src="../assets/img/pods-front.png" alt="Three MackRun pods standing upright on a studio surface, seen from the front" width="512" height="288">
+      </div>
+    </div>
+  </section>
+
+  <!-- Design gallery -->
+  <section class="section" aria-labelledby="design-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Design</p>
+        <h2 class="h2" id="design-title">Shaped for the lower leg.</h2>
+      </div>
+      <div class="pod-gallery">
+        <figure>
+          <div class="media pod-gallery__media">
+            <img src="../assets/img/pods-side.png" alt="Three MackRun pods from the side, showing the curved base and strap slots" width="512" height="288" loading="lazy">
+          </div>
+          <figcaption class="pod-gallery__caption"><strong>A curved base.</strong> The strap threads through slots on each side, so the pod sits against the shin.</figcaption>
+        </figure>
+        <figure>
+          <div class="media pod-gallery__media pod-gallery__media--quarter">
+            <img src="../assets/img/pod-quarter.png" alt="An oxblood MackRun pod lying next to a US quarter for scale" width="512" height="288" loading="lazy">
+          </div>
+          <figcaption class="pod-gallery__caption"><strong>Compact.</strong> Shown next to a US quarter for scale.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specifications -->
+  <section class="section section--blush" aria-labelledby="specs-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Specifications</p>
+        <h2 class="h2" id="specs-title">What's inside, in plain terms.</h2>
+      </div>
+      <ul class="pod-specs">
+        <li class="pod-spec">
+          <p class="pod-spec__value">~56 h</p>
+          <h3 class="pod-spec__title">Battery at full charge</h3>
+          <p class="pod-spec__body">Designed for several days of everyday wear per charge. Both the pod and the app warn before the battery runs low.</p>
+        </li>
+        <li class="pod-spec">
+          <p class="pod-spec__value">Every couple of days</p>
+          <h3 class="pod-spec__title">Charging</h3>
+          <p class="pod-spec__body">Patients charge it every couple of days. Clinics get a charging dock.</p>
+        </li>
+        <li class="pod-spec">
+          <p class="pod-spec__value">Automatic</p>
+          <h3 class="pod-spec__title">Wear detection</h3>
+          <p class="pod-spec__body">Knows when it's being worn through skin contact, temperature and movement.</p>
+        </li>
+        <li class="pod-spec">
+          <p class="pod-spec__value">Inertial</p>
+          <h3 class="pod-spec__title">Sensing</h3>
+          <p class="pod-spec__body">Captures lower-leg movement: exercises, walking, landing impact and movement patterns.</p>
+        </li>
+        <li class="pod-spec">
+          <p class="pod-spec__value">Bluetooth</p>
+          <h3 class="pod-spec__title">Syncing</h3>
+          <p class="pod-spec__body">Encrypted and paired to one phone. Syncs on its own when the phone is nearby.</p>
+        </li>
+        <li class="pod-spec">
+          <p class="pod-spec__value">One per leg</p>
+          <h3 class="pod-spec__title">Left and right</h3>
+          <p class="pod-spec__body">With a pod on each leg, compare the recovering side with the other.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Privacy: how data moves -->
+  <section class="section section--plum pod-privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Privacy and security</p>
+        <h2 class="h2" id="privacy-title">How data moves</h2>
+        <p class="lede">We design MackRun so that patient data stays private at every step.</p>
+      </div>
+      <ol class="pod-flow">
+        <li class="pod-flow__step">
+          <img class="pod-flow__icon" src="../assets/img/icon-pod.svg" alt="" width="28" height="28">
+          <h3 class="pod-flow__title">The pod</h3>
+          <p class="pod-flow__body">Stores a serial number, never a name. Only runs software signed by MackRun.</p>
+        </li>
+        <li class="pod-flow__arrow" aria-hidden="true"><img src="../assets/img/icon-arrow-right.svg" alt="" width="28" height="28"></li>
+        <li class="pod-flow__step">
+          <img class="pod-flow__icon" src="../assets/img/icon-phone.svg" alt="" width="28" height="28">
+          <h3 class="pod-flow__title">Patient's app</h3>
+          <p class="pod-flow__body">Paired to one phone over encrypted Bluetooth. Daily summaries arrive automatically.</p>
+        </li>
+        <li class="pod-flow__arrow" aria-hidden="true"><img src="../assets/img/icon-arrow-right.svg" alt="" width="28" height="28"></li>
+        <li class="pod-flow__step">
+          <img class="pod-flow__icon" src="../assets/img/icon-dashboard.svg" alt="" width="28" height="28">
+          <h3 class="pod-flow__title">Clinic dashboard</h3>
+          <p class="pod-flow__body">Data is only shared with the patient's own clinic. Each clinic sees only its own patients.</p>
+        </li>
+      </ol>
+      <p class="pod-flow__note">
+        <img src="../assets/img/icon-dock.svg" alt="" width="28" height="28">
+        <span>In-depth and detailed session recordings are collected when the pod is docked at the clinic.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="cta-band__title">See it in your clinic.</h2>
+          <p class="cta-band__body">Pods for your patients, a charging dock and a tablet for your clinic, onboarding with our team, and regular check-ins.</p>
+        </div>
+        <a class="btn btn--light" href="../contact/?role=clinic">Request a clinic pilot →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div>
+        <a class="brand brand--light" href="../" aria-label="MackRun home">
+          <img src="../assets/img/logo-light.svg" alt="" width="30" height="30">
+          <span>MackRun</span>
+        </a>
+        <p class="site-footer__tagline">Achilles rehab you can see between visits.</p>
+      </div>
+      <div class="site-footer__cols d-only">
+        <div class="site-footer__col">
+          <h2>For clinics</h2>
+          <a href="../clinics/#how-it-works">How it works</a>
+          <a href="../clinics/#measures">What it measures</a>
+          <a href="../contact/?role=clinic">Request a pilot</a>
+          <a href="../clinics/#faq">Questions</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>For athletes</h2>
+          <a href="../athletes/#movement">The movement</a>
+          <a href="../athletes/#drift">Movement Drift</a>
+          <a href="../athletes/#faq">Questions</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>MackRun</h2>
+          <a href="../pod/" aria-current="page">The pod</a>
+          <a href="#privacy">Privacy</a>
+          <a href="../contact/">Contact</a>
+          <a href="mailto:hello@mackrun.tech">hello@mackrun.tech</a>
+        </div>
+      </div>
+      <div class="site-footer__cols m-only">
+        <div class="site-footer__col">
+          <h2>Product</h2>
+          <a href="../clinics/">For clinics</a>
+          <a href="../athletes/">For patients &amp; athletes</a>
+          <a href="../pod/" aria-current="page">The pod</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Company</h2>
+          <a href="#privacy">Privacy</a>
+          <a href="../contact/">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 MackRun</p>
+      <p class="site-footer__legal">MackRun is in development and has not been cleared by the FDA. It is not intended to diagnose, treat, cure or prevent any disease. Patient examples on this page are illustrative.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
