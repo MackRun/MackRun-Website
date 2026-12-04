@@ -81,8 +81,8 @@
         <p class="contact__email">Prefer email? Write to <a href="mailto:hello@mackrun.tech">hello@mackrun.tech</a>.</p>
       </div>
 
-      <!-- Formspree: replace YOUR_FORM_ID with the ID from your Formspree form -->
-      <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <!-- Posts to the Vercel function in api/contact.js, which emails the message via Resend -->
+      <form class="contact-form" id="contact-form" action="/api/contact" method="POST">
         <div class="contact-form__grid">
           <div class="field">
             <label class="field__label" for="f-name">Name</label>

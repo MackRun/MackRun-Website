@@ -1,4 +1,4 @@
-// Contact page: preselect "I'm a" from ?role=, route cards, Formspree submit
+// Contact page: preselect "I'm a" from ?role=, route cards, submit to /api/contact
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -37,37 +37,47 @@
     });
   });
 
-  // Submit via Formspree (native validation runs first)
+  // Submit to the Vercel function (native validation runs first)
   var status = document.getElementById('form-status');
   var submitBtn = form.querySelector('button[type="submit"]');
+  var FALLBACK = 'Your message didn’t send. Try again, or email hello@mackrun.tech.';
 
   function show(message, state) {
     status.textContent = message;
     status.dataset.state = state;
   }
 
+  // Result of a no-JavaScript post (the function redirects back here)
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('sent')) show('Message sent. We’ll be in touch soon.', 'ok');
+  else if (params.get('error')) show(FALLBACK, 'error');
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-      show('This form isn’t connected yet. Email hello@mackrun.tech instead.', 'error');
-      return;
-    }
+    var data = {};
+    new FormData(form).forEach(function (value, key) { data[key] = value; });
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
     show('', '');
 
-    fetch(form.action, {
+    fetch(form.getAttribute('action'), {
       method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
     }).then(function (res) {
-      if (!res.ok) throw new Error('send failed');
-      form.reset();
-      show('Message sent. We’ll be in touch soon.', 'ok');
-    }).catch(function () {
-      show('Your message didn’t send. Check your connection and try again, or email hello@mackrun.tech.', 'error');
+      if (res.status === 404 || res.status === 405 || res.status === 501) {
+        // A plain static server (python -m http.server) has no /api route
+        throw new Error('The form only sends on the deployed site. Locally, run "npx vercel dev" to test it.');
+      }
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!res.ok || !body.ok) throw new Error(body.error ? body.error + ' Or email hello@mackrun.tech.' : FALLBACK);
+        form.reset();
+        show('Message sent. We’ll be in touch soon.', 'ok');
+      });
+    }).catch(function (err) {
+      show(err && err.message && err.message !== 'Failed to fetch' ? err.message : FALLBACK, 'error');
     }).finally(function () {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send message';
