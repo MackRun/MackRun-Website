@@ -30,11 +30,11 @@ To check the mobile layout, open the browser dev tools and switch to a phone-siz
 |---------------|------------------------|-------------------------------------|
 | `/`           | `index.html`           | Home · Desktop / Home · Mobile      |
 | `/clinics/`   | `clinics/index.html`   | For clinics · Desktop               |
-| `/athletes/`  | `athletes/index.html`  | For Athletes, Coaches and Patients · Desktop   |
+| `/athletes-coaches-patients/` | `athletes-coaches-patients/index.html` | For Athletes, Coaches and Patients · Desktop   |
 | `/pod/`       | `pod/index.html`       | The pod · Desktop                   |
 | `/contact/`   | `contact/index.html`   | Contact · Desktop                   |
 
-`athletes.html` is kept only as a redirect to `/athletes/` so old links keep working.
+`athletes.html` and `athletes/index.html` are kept only as redirects to `/athletes-coaches-patients/` so old links keep working.
 
 ## Structure
 
