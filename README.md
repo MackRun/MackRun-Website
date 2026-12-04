@@ -30,7 +30,7 @@ To check the mobile layout, open the browser dev tools and switch to a phone-siz
 |---------------|------------------------|-------------------------------------|
 | `/`           | `index.html`           | Home · Desktop / Home · Mobile      |
 | `/clinics/`   | `clinics/index.html`   | For clinics · Desktop               |
-| `/athletes/`  | `athletes/index.html`  | For patients & athletes · Desktop   |
+| `/athletes/`  | `athletes/index.html`  | For Athletes, Coaches and Patients · Desktop   |
 | `/pod/`       | `pod/index.html`       | The pod · Desktop                   |
 | `/contact/`   | `contact/index.html`   | Contact · Desktop                   |
 
